@@ -3,7 +3,7 @@
 # Backbone : Conv×2 (stem) → (C3k2 + AggAttn)×3 (P3/P4/P5, sr=8/4/2)
 #            → Conv → C3k2 + StdAttn (S32, sr=1) → Conv → SPPF → C2PSA_DAT
 #
-# Neck     : FPN (top-down, SEModel + C3k2_ConvNeXt) over 5 levels
+# Neck     : FPN (top-down, SE + C3k2_ConvNeXt) over 5 levels
 #          + PAN (bottom-up, C3k2_ConvNeXt) over 5 levels
 # Head     : 4× Detect  160×160 / 80×80 / 40×40 / 10×10
 #            (S32 node participates in the neck but is not directly supervised)
@@ -60,19 +60,19 @@ neck:
   - [-1,      1, nn.Upsample, [None, 2, 'nearest']]  # 16  Bx1024x10x10  → Bx1024x20x20
   - [[-1,12], 1, Concat,      [1]]                   # 17  (1024+1024)   → Bx2048x20x20
   - [-1,      1, C3k2_ConvNeXt,   [1024, False]]         # 18  Bx2048x20x20  → Bx1024x20x20
-  - [-1,      1, SEModel,          [1024]]                # 19  Bx1024x20x20  → Bx1024x20x20
+  - [-1,      1, SE,          [1024]]                # 19  Bx1024x20x20  → Bx1024x20x20
 
   # ── FPN  S32 → P5  (40×40) ─────────────────────────────────
   - [-1,     1, nn.Upsample, [None, 2, 'nearest']]   # 20  Bx1024x20x20  → Bx1024x40x40
   - [[-1,9], 1, Concat,      [1]]                    # 21  (1024+512)    → Bx1536x40x40
   - [-1,     1, C3k2_ConvNeXt,   [512, False]]           # 22  Bx1536x40x40  → Bx512x40x40
-  - [-1,     1, SEModel,          [512]]                  # 23  Bx512x40x40   → Bx512x40x40
+  - [-1,     1, SE,          [512]]                  # 23  Bx512x40x40   → Bx512x40x40
 
   # ── FPN  P5 → P4  (80×80) ──────────────────────────────────
   - [-1,     1, nn.Upsample, [None, 2, 'nearest']]   # 24  Bx512x40x40   → Bx512x80x80
   - [[-1,6], 1, Concat,      [1]]                    # 25  (512+512)     → Bx1024x80x80
   - [-1,     1, C3k2_ConvNeXt,   [256, False]]           # 26  Bx1024x80x80  → Bx256x80x80
-  - [-1,     1, SEModel,          [256]]                  # 27  Bx256x80x80   → Bx256x80x80
+  - [-1,     1, SE,          [256]]                  # 27  Bx256x80x80   → Bx256x80x80
 
   # ── FPN  P4 → P3  (160×160) ────────────────────────────────
   - [-1,     1, nn.Upsample, [None, 2, 'nearest']]   # 28  Bx256x80x80   → Bx256x160x160
@@ -80,7 +80,7 @@ neck:
   - [-1,     1, C3k2_ConvNeXt,   [256, False]]           # 30  Bx512x160x160 → Bx256x160x160  → Detect P3
 
   # ── PAN  P3 → P4  (80×80) ──────────────────────────────────
-  - [-1,      1, SEModel,   [256]]                        # 31  Bx256x160x160 → Bx256x160x160
+  - [-1,      1, SE,   [256]]                        # 31  Bx256x160x160 → Bx256x160x160
   - [-1,      1, Conv, [256, 3, 2]]                  # 32  Bx256x160x160 → Bx256x80x80
   - [[-1,27], 1, Concat, [1]]                        # 33  (256+256)     → Bx512x80x80
   - [-1,      1, C3k2_ConvNeXt, [512, False]]            # 34  Bx512x80x80   → Bx512x80x80    → Detect P4
@@ -137,21 +137,21 @@ head:
 # 16   Upsample(#15)                       1024      1024    20×20
 # 17   Concat(#16, #12)               1024+1024      2048    20×20
 # 18   C3k2_ConvNeXt[1024,F]                   2048      1024    20×20
-# 19   SEModel[1024]                            1024      1024    20×20
+# 19   SE[1024]                            1024      1024    20×20
 # 20   Upsample(#19)                       1024      1024    40×40
 # 21   Concat(#20, #9)                 1024+512      1536    40×40
 # 22   C3k2_ConvNeXt[512,F]                    1536       512    40×40
-# 23   SEModel[512]                              512       512    40×40
+# 23   SE[512]                              512       512    40×40
 # 24   Upsample(#23)                        512       512    80×80
 # 25   Concat(#24, #6)                  512+512      1024    80×80
 # 26   C3k2_ConvNeXt[256,F]                    1024       256    80×80
-# 27   SEModel[256]                              256       256    80×80
+# 27   SE[256]                              256       256    80×80
 # 28   Upsample(#27)                        256       256   160×160
 # 29   Concat(#28, #3)                  256+256       512   160×160
 # 30   C3k2_ConvNeXt[256,F]                     512       256   160×160  → Detect P3
 #
 # PAN (bottom-up)
-# 31   SEModel[256]   (#30)                      256       256   160×160
+# 31   SE[256]   (#30)                      256       256   160×160
 # 32   Conv[256,3,2]                        256       256    80×80
 # 33   Concat(#32, #27)                 256+256       512    80×80
 # 34   C3k2_ConvNeXt[512,F]                     512       512    80×80   → Detect P4

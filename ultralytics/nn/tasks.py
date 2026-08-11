@@ -71,8 +71,16 @@ from ultralytics.nn.modules import (
     WorldDetect,
     v10Detect,
     C3k2,
-    SEModel,
     EMA,
+    C2PSA_DAT,
+    C3k2_ConvNeXtV2Block,
+    transnext_multi_scale_wrapper,
+    AggAttn,
+    StdAttn,
+    SE,
+    RFAConv,
+    C3k2_iRMB,
+)
 
 )
 from ultralytics.nn.modules import Concat_BiFPN#显现
@@ -1038,8 +1046,15 @@ def parse_model(d, ch, verbose=True):  # model_dict, input_channels(3)
             PSA,
             SCDown,
             C2fCIB,
-            SEModel,
             EMA,
+            C2PSA_DAT,
+            C3k2_ConvNeXtV2Block,
+            AggAttn,
+            StdAttn,
+            SE,
+            RFAConv,
+            C3k2_iRMB,
+            
         }:
             c1, c2 = ch[f], args[0]
             if c2 != nc:  # if c2 not equal to number of classes (i.e. for Classify() output)

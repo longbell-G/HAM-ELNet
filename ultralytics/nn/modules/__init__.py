@@ -20,14 +20,23 @@ from .BiFPN import Concat_BiFPN
 from .DA import C2PSA_DAT
 from .transnext_wrapper import transnext_micro_wrapper
 from .transnext_multi_scale_wrapper import transnext_multi_scale_wrapper,Select
-
-from .ConvNeXtv2 import C3k2_ConvNeXtV2Block
+from .RFAConv import RFAConv         
+from .SEmodule import SEmodule as SE 
+from .AggAttn import AggAttn
+from .StdAttn import StdAttn
+from .C3k2_ConvNeXt import C3k2_ConvNeXt
+from .C3k2_iRMB import C3k2_iRMB
 from .custom_modules import (
     Select,
     Concat_BiFPN,
     C2PSA_DAT,
     C3k2_ConvNeXtV2Block,
+    C3k2_iRMB,
     transnext_multi_scale_wrapper,
+    AggAttn,
+    StdAttn,
+    SE,
+    RFAConv,
 )
 from .block import (
     C1,
@@ -173,12 +182,15 @@ __all__ = (
     "C2fCIB",
     "Attention",
     "PSA",
-    "SEModel",
+    "SE",
     "EMA",
     "Concat_BiFPN",
     "C2PSA_DAT",
     "transnext_micro_wrapper",
     "C3k2_ConvNeXtV2Block",
-    "transnext_multi_scale_wrapper",
-    "Select"
+    "AggAttn",
+     "StdAttn",
+     "RFAConv",
+      "C3k2_iRMB",
+        "Select"
 )

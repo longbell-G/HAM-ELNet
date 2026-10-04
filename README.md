@@ -1,2 +1,2 @@
 # HAM-ELNet
-Hybrid Attention Mechanism-based HAM-ELNet for Lightweight Photovoltaic Cell Defect Detection
+An Accuracy-Efficiency Balanced Hybrid-Attention Network for Photovoltaic Cell Defect Detection in Electroluminescence Images

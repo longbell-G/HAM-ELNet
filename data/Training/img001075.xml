@@ -1,0 +1,25 @@
+<annotation>
+	<folder>blcak</folder>
+	<filename>img001075.jpg</filename>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1024</width>
+		<height>1024</height>
+		<depth>1</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>black_core</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>47</xmin>
+			<ymin>46</ymin>
+			<xmax>981</xmax>
+			<ymax>953</ymax>
+		</bndbox>
+	</object>
+</annotation>

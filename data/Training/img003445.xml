@@ -1,0 +1,25 @@
+<annotation>
+	<folder>BlackCore</folder>
+	<filename>img003445.jpg</filename>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>512</width>
+		<height>512</height>
+		<depth>1</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>black_core</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>43</xmin>
+			<ymin>40</ymin>
+			<xmax>477</xmax>
+			<ymax>471</ymax>
+		</bndbox>
+	</object>
+</annotation>

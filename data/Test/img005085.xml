@@ -1,0 +1,25 @@
+<annotation>
+	<folder>Finger</folder>
+	<filename>img005085.jpg</filename>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1024</width>
+		<height>1024</height>
+		<depth>1</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>finger</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>691</xmin>
+			<ymin>679</ymin>
+			<xmax>706</xmax>
+			<ymax>792</ymax>
+		</bndbox>
+	</object>
+</annotation>

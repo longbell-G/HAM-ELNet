@@ -1,0 +1,26 @@
+<annotation>
+	<folder>img</folder>
+	<filename>img023772.jpg</filename>
+	<path>D:\dataset\EL2021\solar_cell_EL_image_12_classes\solar_cell_EL_image\PVELAD\EL2021\othertypes\img\img023772.jpg</path>
+	<source>
+		<database>Unknown</database>
+	</source>
+	<size>
+		<width>1024</width>
+		<height>1024</height>
+		<depth>1</depth>
+	</size>
+	<segmented>0</segmented>
+	<object>
+		<name>short_circuit</name>
+		<pose>Unspecified</pose>
+		<truncated>0</truncated>
+		<difficult>0</difficult>
+		<bndbox>
+			<xmin>31</xmin>
+			<ymin>34</ymin>
+			<xmax>989</xmax>
+			<ymax>1000</ymax>
+		</bndbox>
+	</object>
+</annotation>
